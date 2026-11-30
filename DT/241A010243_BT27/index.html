@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaEdu - Hệ Thống Hỗ Trợ Dạy Học Lập Trình Java</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #2563eb;
+            --accent-color: #f59e0b;
+            --bg-light: #f1f5f9;
+        }
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar-java {
+            background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 100%);
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 3rem 2rem;
+        }
+        .sidebar-chapter {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+        .chapter-btn {
+            text-align: left;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .chapter-btn.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        .code-block {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+        .badge-level-1 { background-color: #10b981; }
+        .badge-level-2 { background-color: #3b82f6; }
+        .badge-level-3 { background-color: #f59e0b; }
+        .badge-level-4 { background-color: #ef4444; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-java sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#" onclick="switchMainTab('home')">
+                <i class="fa-brands fa-java fs-2 text-warning me-2"></i>
+                <span>JAVA<span class="text-info">EDU</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainMenu">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" id="nav-home" href="#" onclick="switchMainTab('home')"><i class="fa-solid fa-house me-1"></i> Trang chủ</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" id="nav-theory" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fa-solid fa-book-open me-1"></i> Chương học phần (Lý thuyết)
+                        </a>
+                        <ul class="dropdown-menu" id="chapterDropdownMenu">
+                            <!-- Render từ JS -->
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="nav-practice" href="#" onclick="switchMainTab('practice')"><i class="fa-solid fa-laptop-code me-1"></i> Thực hành: Kiểm tra & Thi</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="trangchu27.html" class="btn btn-outline-info btn-sm"><i class="fa-solid fa-user me-1"></i> Trang SV</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container my-4">
+
+        <!-- ==================== TAB 1: TRANG CHỦ / GIỚI THIỆU ==================== -->
+        <div id="section-home" class="main-section">
+            <div class="hero-section shadow mb-4">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <span class="badge bg-warning text-dark mb-2 px-3 py-2 fw-bold">HỌC PHẦN: LẬP TRÌNH JAVA</span>
+                        <h1 class="display-5 fw-bold mb-3">Nền Tảng Học Tập & Chấm Thi Trực Tuyến</h1>
+                        <p class="lead mb-4 text-white-50">
+                            Hệ thống cung cấp tài liệu bài giảng trực quan theo từng chương, kho bài tập phân cấp 4 mức độ kèm lời giải chi tiết, cùng phòng thi trực tuyến tự động chấm điểm qua bộ test case.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <button class="btn btn-light text-primary fw-bold px-4 py-2" onclick="openChapter(0)">
+                                <i class="fa-solid fa-book me-2"></i>Học Lý Thuyết Ngay
+                            </button>
+                            <button class="btn btn-warning text-dark fw-bold px-4 py-2" onclick="switchMainTab('practice')">
+                                <i class="fa-solid fa-pen-to-square me-2"></i>Vào Phòng Thực Hành / Thi
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 text-center d-none d-lg-block">
+                        <i class="fa-brands fa-java" style="font-size: 11rem; color: rgba(255,255,255,0.2);"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danh sách tổng quan các chương -->
+            <h4 class="fw-bold text-dark mb-3"><i class="fa-solid fa-layer-group text-primary me-2"></i>Danh Sách Các Chương Học Phần</h4>
+            <div class="row g-4" id="homeChapterCards">
+                <!-- Render từ JS -->
+            </div>
+        </div>
+
+        <!-- ==================== TAB 2: LÝ THUYẾT & BÀI TẬP 4 MỨC ĐỘ ==================== -->
+        <div id="section-theory" class="main-section d-none">
+            <div class="row g-4">
+                <!-- Sidebar chọn chương -->
+                <div class="col-lg-3">
+                    <div class="sidebar-chapter p-3 sticky-top" style="top: 80px;">
+                        <h6 class="fw-bold text-uppercase text-muted mb-3">Mục lục chương</h6>
+                        <div class="d-grid" id="sidebarChapterList">
+                            <!-- Render từ JS -->
+                        </div>
+                        <hr>
+                        <button class="btn btn-primary w-100 fw-semibold" onclick="switchMainTab('practice')">
+                            <i class="fa-solid fa-code me-1"></i> Làm Bài Thực Hành
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Nội dung bài giảng & bài tập mẫu -->
+                <div class="col-lg-9">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+                            <h3 class="fw-bold text-primary mb-0" id="theoryTitle">Tên Chương</h3>
+                            <span class="badge bg-primary">Phần Lý Thuyết</span>
+                        </div>
+                        <div id="theoryContent" class="lh-lg">
+                            <!-- Nội dung lý thuyết render từ JS -->
+                        </div>
+                    </div>
+
+                    <!-- Danh sách bài tập 4 mức độ kèm lời giải -->
+                    <div class="card border-0 shadow-sm rounded-4 p-4">
+                        <h4 class="fw-bold text-dark mb-3">
+                            <i class="fa-solid fa-list-check text-success me-2"></i>Bài Tập Luyện Tập (4 Mức Độ Từ Dễ Đến Khó)
+                        </h4>
+                        <div class="accordion" id="theoryExercisesAccordion">
+                            <!-- Render từ JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 3: THỰC HÀNH (PHÂN QUYỀN GV / SV) ==================== -->
+        <div id="section-practice" class="main-section d-none">
+            <!-- Thanh chọn phân quyền -->
+            <div class="card border-0 shadow-sm rounded-4 p-3 mb-4 bg-white">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div>
+                        <h5 class="fw-bold mb-0 text-primary"><i class="fa-solid fa-user-shield me-2"></i>Phân Quyền Hệ Thống Thực Hành</h5>
+                        <small class="text-muted">Chọn vai trò để thao tác tạo đề (Giáo viên) hoặc làm bài kiểm tra/thi (Sinh viên)</small>
+                    </div>
+                    <div class="btn-group" role="group">
+                        <input type="radio" class="btn-check" name="roleRadio" id="roleStudent" autocomplete="off" checked onchange="switchRole('student')">
+                        <label class="btn btn-outline-primary fw-bold px-4" for="roleStudent">
+                            <i class="fa-solid fa-user-graduate me-1"></i> Sinh Viên (Kiểm tra / Thi)
+                        </label>
+
+                        <input type="radio" class="btn-check" name="roleRadio" id="roleTeacher" autocomplete="off" onchange="switchRole('teacher')">
+                        <label class="btn btn-outline-danger fw-bold px-4" for="roleTeacher">
+                            <i class="fa-solid fa-chalkboard-user me-1"></i> Giáo Viên (Tạo đề & Bộ test)
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KHU VỰC GIÁO VIÊN -->
+            <div id="teacher-panel" class="d-none">
+                <div class="row g-4">
+                    <!-- Form tạo bài tập & 5 bộ test -->
+                    <div class="col-lg-7">
+                        <div class="card border-0 shadow-sm rounded-4 p-4">
+                            <h5 class="fw-bold text-danger mb-3"><i class="fa-solid fa-plus-circle me-2"></i>Tạo Bài Tập Mới & 5 Bộ Test Case</h5>
+                            <form id="createExerciseForm" onsubmit="saveNewExercise(event)">
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-8">
+                                        <label class="form-label fw-semibold">Tên bài tập *</label>
+                                        <input type="text" class="form-control" id="exTitle" placeholder="VD: Tính tổng các số chẵn từ 1 đến N" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Mức độ *</label>
+                                        <select class="form-select" id="exDifficulty">
+                                            <option value="Dễ">Dễ</option>
+                                            <option value="Trung bình">Trung bình</option>
+                                            <option value="Khó">Khó</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Nội dung đề bài *</label>
+                                    <textarea class="form-control" id="exDesc" rows="3" placeholder="Mô tả chi tiết yêu cầu đầu vào, đầu ra..." required></textarea>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Phân loại giao đề *</label>
+                                    <div class="d-flex gap-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="assignTest" checked>
+                                            <label class="form-check-label" for="assignTest">Dùng cho phần Kiểm tra</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="assignExam" checked>
+                                            <label class="form-check-label" for="assignExam">Dùng cho phần Thi</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h6 class="fw-bold text-dark mt-4 mb-2">Nhập 5 Bộ Test Kiểm Tra (Mỗi test đúng = 2 điểm)</h6>
+                                <div id="testCasesInputs" class="bg-light p-3 rounded-3 border">
+                                    <!-- 5 bộ test render bằng JS -->
+                                </div>
+
+                                <button type="submit" class="btn btn-danger fw-bold w-100 mt-4 py-2">
+                                    <i class="fa-solid fa-floppy-disk me-2"></i>Lưu Bài Tập Vào LocalStorage
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Danh sách bài tập đã lưu trong LocalStorage -->
+                    <div class="col-lg-5">
+                        <div class="card border-0 shadow-sm rounded-4 p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold text-dark mb-0"><i class="fa-solid fa-database text-primary me-2"></i>Kho Đề Đã Lưu</h5>
+                                <button class="btn btn-sm btn-outline-secondary" onclick="resetDefaultData()">Khôi phục mẫu</button>
+                            </div>
+                            <div id="teacherExerciseList" class="list-group">
+                                <!-- Render từ JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KHU VỰC SINH VIÊN -->
+            <div id="student-panel">
+                <!-- Bước 1: Nhập thông tin SV & Chọn chế độ Kiểm tra / Thi -->
+                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4" id="studentSetupCard">
+                    <h5 class="fw-bold text-primary mb-3"><i class="fa-solid fa-id-card me-2"></i>Thông Tin Sinh Viên & Chọn Hình Thức</h5>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Họ và tên sinh viên *</label>
+                            <input type="text" class="form-control" id="svName" placeholder="Nhập họ tên..." value="Trần Tuấn Kiệt">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Mã số sinh viên *</label>
+                            <input type="text" class="form-control" id="svId" placeholder="Nhập MSSV..." value="241A010243">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Chọn Phần Thực Hành *</label>
+                            <select class="form-select fw-bold text-primary" id="examMode" onchange="renderStudentExerciseSelector()">
+                                <option value="kiemtra">Phần Kiểm Tra (Chọn 1 bài tập)</option>
+                                <option value="thi">Phần Thi Cuối Kỳ (Chọn 2 - 3 bài tập)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h6 class="fw-bold mb-2" id="selectPromptText">Chọn 1 bài tập từ danh sách dưới đây để làm bài Kiểm tra:</h6>
+                    <div class="row g-3 mb-3" id="studentExerciseOptions">
+                        <!-- Render danh sách bài tập để SV tick chọn -->
+                    </div>
+
+                    <button class="btn btn-primary fw-bold px-4 py-2" onclick="startDoingExam()">
+                        <i class="fa-solid fa-play me-2"></i>Bắt Đầu Làm Bài
+                    </button>
+                </div>
+
+                <!-- Bước 2: Cửa sổ làm bài & Chấm điểm trực tiếp -->
+                <div id="examWorkspace" class="d-none">
+                    <div class="alert alert-info d-flex justify-content-between align-items-center shadow-sm">
+                        <div>
+                            <strong>Thí sinh:</strong> <span id="displaySvName"></span> (<span id="displaySvId"></span>) | 
+                            <strong>Hình thức:</strong> <span id="displayMode" class="badge bg-primary"></span>
+                        </div>
+                        <button class="btn btn-sm btn-outline-dark" onclick="cancelExam()">Chọn lại đề</button>
+                    </div>
+
+                    <div id="examQuestionsContainer">
+                        <!-- Render khung viết code + 5 ô nhập output cho từng bài đã chọn -->
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 text-center bg-white">
+                        <button class="btn btn-success btn-lg fw-bold px-5" onclick="submitAndGradeExam()">
+                            <i class="fa-solid fa-check-double me-2"></i>NỘP BÀI & CHẤM ĐIỂM TRỰC TIẾP
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bước 3: Bảng kết quả chấm điểm -->
+                <div id="gradingResultBox" class="d-none mt-4">
+                    <!-- Render kết quả chi tiết từng test case -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ==================== 1. DỮ LIỆU LÝ THUYẾT & BÀI TẬP 4 MỨC ĐỘ ====================
+        const chaptersData = [
+            {
+                id: 0,
+                title: "Chương 1: Tổng quan & Cú pháp cơ bản Java",
+                summary: "Giới thiệu JVM, JDK, kiểu dữ liệu nguyên thủy, biến, toán tử và cấu trúc nhập xuất cơ bản với Scanner.",
+                content: `
+                    <h5>1. Cấu trúc một chương trình Java chuẩn</h5>
+                    <p>Mọi chương trình Java đều bắt đầu thực thi từ phương thức <code>public static void main(String[] args)</code>.</p>
+                    <div class="code-block mb-3">public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Xin chào Lập trình Java!");
+    }
+}</div>
+                    <h5>2. Kiểu dữ liệu & Nhập xuất (Scanner)</h5>
+                    <ul>
+                        <li><strong>Kiểu nguyên thủy:</strong> <code>int</code> (4 bytes), <code>long</code> (8 bytes), <code>double</code> (số thực), <code>boolean</code> (true/false), <code>char</code>.</li>
+                        <li><strong>Lớp Scanner:</strong> Dùng thư viện <code>java.util.Scanner</code> để đọc dữ liệu từ bàn phím (<code>nextInt()</code>, <code>nextDouble()</code>, <code>nextLine()</code>).</li>
+                    </ul>
+                `,
+                exercises: [
+                    {
+                        level: "Mức 1 - Dễ", badge: "badge-level-1",
+                        question: "Viết chương trình nhập vào 2 số nguyên a và b. In ra tổng, hiệu, tích của chúng.",
+                        solution: `Scanner sc = new Scanner(System.in);
+int a = sc.nextInt();
+int b = sc.nextInt();
+System.out.println("Tong: " + (a + b));
+System.out.println("Hieu: " + (a - b));
+System.out.println("Tich: " + (a * b));`
+                    },
+                    {
+                        level: "Mức 2 - Trung bình", badge: "badge-level-2",
+                        question: "Nhập vào bán kính R của hình tròn. Tính chu vi và diện tích (làm tròn 2 chữ số thập phân).",
+                        solution: `Scanner sc = new Scanner(System.in);
+double r = sc.nextDouble();
+double cv = 2 * Math.PI * r;
+double dt = Math.PI * r * r;
+System.out.printf("Chu vi: %.2f - Dien tich: %.2f", cv, dt);`
+                    },
+                    {
+                        level: "Mức 3 - Khó", badge: "badge-level-3",
+                        question: "Giải và biện luận phương trình bậc nhất ax + b = 0 với a, b nhập từ bàn phím.",
+                        solution: `if (a == 0) {
+    if (b == 0) System.out.println("Vo so nghiem");
+    else System.out.println("Vo nghiem");
+} else {
+    System.out.println("Nghiem x = " + (-b / a));
+}`
+                    },
+                    {
+                        level: "Mức 4 - Rất khó", badge: "badge-level-4",
+                        question: "Nhập vào số nguyên dương N có 3 chữ số. Tính tổng các chữ số và tìm chữ số lớn nhất mà không dùng chuỗi.",
+                        solution: `int tram = n / 100;
+int chuc = (n / 10) % 10;
+int donvi = n % 10;
+int tong = tram + chuc + donvi;
+int max = Math.max(tram, Math.max(chuc, donvi));
+System.out.println("Tong: " + tong + ", Max: " + max);`
+                    }
+                ]
+            },
+            {
+                id: 1,
+                title: "Chương 2: Cấu trúc điều khiển & Vòng lặp",
+                summary: "Làm chủ câu lệnh rẽ nhánh if-else, switch-case và các vòng lặp for, while, do-while.",
+                content: `
+                    <h5>1. Cấu trúc rẽ nhánh</h5>
+                    <p>Sử dụng <code>if - else if - else</code> cho các điều kiện logic phức tạp và <code>switch - case</code> cho các giá trị rời rạc.</p>
+                    <h5>2. Các loại vòng lặp</h5>
+                    <div class="code-block mb-3">// Vòng lặp for tính tổng từ 1 đến 10
+int sum = 0;
+for (int i = 1; i <= 10; i++) {
+    sum += i;
+}</div>
+                `,
+                exercises: [
+                    {
+                        level: "Mức 1 - Dễ", badge: "badge-level-1",
+                        question: "Nhập số nguyên N, kiểm tra N là số chẵn hay số lẻ.",
+                        solution: `if (n % 2 == 0) System.out.println("So chan");
+else System.out.println("So le");`
+                    },
+                    {
+                        level: "Mức 2 - Trung bình", badge: "badge-level-2",
+                        question: "Tính giai thừa của số nguyên dương N (N!).",
+                        solution: `long gt = 1;
+for (int i = 1; i <= n; i++) gt *= i;
+System.out.println(gt);`
+                    },
+                    {
+                        level: "Mức 3 - Khó", badge: "badge-level-3",
+                        question: "Kiểm tra số nguyên N có phải là số nguyên tố hay không.",
+                        solution: `boolean isPrime = n >= 2;
+for (int i = 2; i <= Math.sqrt(n); i++) {
+    if (n % i == 0) { isPrime = false; break; }
+}
+System.out.println(isPrime ? "La so nguyen to" : "Khong phai");`
+                    },
+                    {
+                        level: "Mức 4 - Rất khó", badge: "badge-level-4",
+                        question: "Tìm ước chung lớn nhất (UCLN) và bội chung nhỏ nhất (BCNN) của 2 số nguyên dương a và b bằng thuật toán Euclid.",
+                        solution: `int x = a, y = b;
+while (y != 0) {
+    int r = x % y;
+    x = y;
+    y = r;
+}
+System.out.println("UCLN: " + x + ", BCNN: " + (a * b / x));`
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "Chương 3: Mảng một chiều & Xử lý Chuỗi (String)",
+                summary: "Thao tác trên mảng tĩnh, duyệt mảng for-each và các phương thức xử lý lớp String, StringBuilder.",
+                content: `
+                    <h5>1. Khai báo và duyệt mảng</h5>
+                    <div class="code-block mb-3">int[] arr = {10, 20, 30, 40};
+for (int item : arr) {
+    System.out.print(item + " ");
+}</div>
+                    <h5>2. Xử lý chuỗi String</h5>
+                    <p>Các hàm quan trọng: <code>length()</code>, <code>charAt()</code>, <code>equals()</code>, <code>substring()</code>, <code>split()</code>.</p>
+                `,
+                exercises: [
+                    {
+                        level: "Mức 1 - Dễ", badge: "badge-level-1",
+                        question: "Nhập mảng N số nguyên, tính tổng các phần tử trong mảng.",
+                        solution: `int sum = 0;
+for (int x : arr) sum += x;
+System.out.println(sum);`
+                    },
+                    {
+                        level: "Mức 2 - Trung bình", badge: "badge-level-2",
+                        question: "Tìm giá trị lớn nhất và nhỏ nhất trong mảng số nguyên.",
+                        solution: `int max = arr[0], min = arr[0];
+for (int x : arr) {
+    if (x > max) max = x;
+    if (x < min) min = x;
+}`
+                    },
+                    {
+                        level: "Mức 3 - Khó", badge: "badge-level-3",
+                        question: "Nhập vào một chuỗi, kiểm tra chuỗi đó có đối xứng (Palindrome) hay không.",
+                        solution: `String rev = new StringBuilder(str).reverse().toString();
+System.out.println(str.equals(rev) ? "Doi xung" : "Khong doi xung");`
+                    },
+                    {
+                        level: "Mức 4 - Rất khó", badge: "badge-level-4",
+                        question: "Chuẩn hóa chuỗi họ tên (xóa khoảng trắng thừa, viết hoa chữ cái đầu mỗi từ).",
+                        solution: `String[] words = str.trim().toLowerCase().split("\\\\s+");
+String res = "";
+for (String w : words) {
+    res += Character.toUpperCase(w.charAt(0)) + w.substring(1) + " ";
+}
+System.out.println(res.trim());`
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "Chương 4: Lập trình Hướng đối tượng (OOP)",
+                summary: "Class, Object, Constructor, Tính đóng gói, Kế thừa (Extends), Đa hình và Interface.",
+                content: `
+                    <h5>4 Tính chất cốt lõi của OOP trong Java</h5>
+                    <ul>
+                        <li><strong>Đóng gói (Encapsulation):</strong> Che giấu dữ liệu bằng <code>private</code>, truy xuất qua Getter/Setter.</li>
+                        <li><strong>Kế thừa (Inheritance):</strong> Lớp con kế thừa thuộc tính/phương thức từ lớp cha qua từ khóa <code>extends</code>.</li>
+                        <li><strong>Đa hình (Polymorphism):</strong> Nạp chồng (Overloading) và Ghi đè (Overriding).</li>
+                        <li><strong>Trừu tượng (Abstraction):</strong> Sử dụng <code>abstract class</code> và <code>interface</code>.</li>
+                    </ul>
+                `,
+                exercises: [
+                    {
+                        level: "Mức 1 - Dễ", badge: "badge-level-1",
+                        question: "Xây dựng lớp SinhVien gồm mã SV, họ tên, điểm TB và phương thức hiển thị thông tin.",
+                        solution: `class SinhVien {
+    String maSV, hoTen;
+    double dtb;
+    void hienThi() {
+        System.out.println(maSV + " - " + hoTen + " - " + dtb);
+    }
+}`
+                    },
+                    {
+                        level: "Mức 2 - Trung bình", badge: "badge-level-2",
+                        question: "Tạo lớp HinhChuNhat có đóng gói private chieuDai, chieuRong, constructor và hàm tính diện tích.",
+                        solution: `class HinhChuNhat {
+    private double dai, rong;
+    public HinhChuNhat(double d, double r) { this.dai = d; this.rong = r; }
+    public double getDienTich() { return dai * rong; }
+}`
+                    },
+                    {
+                        level: "Mức 3 - Khó", badge: "badge-level-3",
+                        question: "Tạo lớp NhanVien và lớp NhanVienFullTime kế thừa từ NhanVien, ghi đè phương thức tinhLuong().",
+                        solution: `class NhanVien {
+    public double tinhLuong() { return 0; }
+}
+class NhanVienFullTime extends NhanVien {
+    @Override
+    public double tinhLuong() { return 15000000; }
+}`
+                    },
+                    {
+                        level: "Mức 4 - Rất khó", badge: "badge-level-4",
+                        question: "Quản lý danh sách sinh viên bằng ArrayList, sắp xếp sinh viên theo điểm giảm dần bằng Comparator.",
+                        solution: `list.sort((sv1, sv2) -> Double.compare(sv2.getDtb(), sv1.getDtb()));`
+                    }
+                ]
+            }
+        ];
+
+        // ==================== 2. DỮ LIỆU ĐỀ THI & 5 BỘ TEST (LOCALSTORAGE) ====================
+        const defaultPracticeExercises = [
+            {
+                id: "EX01",
+                title: "Bài 1: Tính tổng 2 số nguyên",
+                difficulty: "Dễ",
+                description: "Nhập vào hai số nguyên a và b cách nhau bởi dấu cách. Hãy in ra tổng của a và b.",
+                forTest: true,
+                forExam: true,
+                tests: [
+                    { input: "3 5", output: "8" },
+                    { input: "-10 4", output: "-6" },
+                    { input: "0 0", output: "0" },
+                    { input: "100 250", output: "350" },
+                    { input: "-15 -25", output: "-40" }
+                ]
+            },
+            {
+                id: "EX02",
+                title: "Bài 2: Kiểm tra số nguyên tố",
+                difficulty: "Trung bình",
+                description: "Nhập vào một số nguyên dương N. In ra 'YES' nếu N là số nguyên tố, ngược lại in ra 'NO'.",
+                forTest: true,
+                forExam: true,
+                tests: [
+                    { input: "2", output: "YES" },
+                    { input: "17", output: "YES" },
+                    { input: "1", output: "NO" },
+                    { input: "15", output: "NO" },
+                    { input: "97", output: "YES" }
+                ]
+            },
+            {
+                id: "EX03",
+                title: "Bài 3: Tính giai thừa N!",
+                difficulty: "Trung bình",
+                description: "Nhập số nguyên N (0 <= N <= 12). Tính và in ra giá trị N!.",
+                forTest: false,
+                forExam: true,
+                tests: [
+                    { input: "0", output: "1" },
+                    { input: "1", output: "1" },
+                    { input: "5", output: "120" },
+                    { input: "6", output: "720" },
+                    { input: "10", output: "3628800" }
+                ]
+            },
+            {
+                id: "EX04",
+                title: "Bài 4: Tìm ước chung lớn nhất (UCLN)",
+                difficulty: "Khó",
+                description: "Nhập vào 2 số nguyên dương a và b. Tìm và in ra ước chung lớn nhất của a và b.",
+                forTest: false,
+                forExam: true,
+                tests: [
+                    { input: "12 18", output: "6" },
+                    { input: "7 13", output: "1" },
+                    { input: "100 25", output: "25" },
+                    { input: "48 64", output: "16" },
+                    { input: "81 27", output: "27" }
+                ]
+            }
+        ];
+
+        function getExercisesFromStorage() {
+            const data = localStorage.getItem("java_bt27_exercises");
+            if (!data) {
+                localStorage.setItem("java_bt27_exercises", JSON.stringify(defaultPracticeExercises));
+                return defaultPracticeExercises;
+            }
+            return JSON.parse(data);
+        }
+
+        function saveExercisesToStorage(list) {
+            localStorage.setItem("java_bt27_exercises", JSON.stringify(list));
+        }
+
+        function resetDefaultData() {
+            if (confirm("Bạn muốn khôi phục danh sách bài tập mẫu ban đầu?")) {
+                saveExercisesToStorage(defaultPracticeExercises);
+                renderTeacherExerciseList();
+                renderStudentExerciseSelector();
+            }
+        }
+
+        // ==================== 3. ĐIỀU HƯỚNG & HIỂN THỊ LÝ THUYẾT ====================
+        function switchMainTab(tabName) {
+            document.querySelectorAll(".main-section").forEach(el => el.classList.add("d-none"));
+            document.querySelectorAll(".navbar-nav .nav-link").forEach(el => el.classList.remove("active"));
+
+            document.getElementById("section-" + tabName).classList.remove("d-none");
+            document.getElementById("nav-" + tabName).classList.add("active");
+
+            if (tabName === "practice") {
+                renderTeacherExerciseList();
+                renderStudentExerciseSelector();
+            }
+        }
+
+        function initChaptersUI() {
+            const dropdown = document.getElementById("chapterDropdownMenu");
+            const homeCards = document.getElementById("homeChapterCards");
+            const sidebar = document.getElementById("sidebarChapterList");
+
+            dropdown.innerHTML = "";
+            homeCards.innerHTML = "";
+            sidebar.innerHTML = "";
+
+            chaptersData.forEach((chap, index) => {
+                // Dropdown menu
+                dropdown.innerHTML += `<li><a class="dropdown-item" href="#" onclick="openChapter(${index})">${chap.title}</a></li>`;
+
+                // Home cards
+                homeCards.innerHTML += `
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm h-100 rounded-4 p-3">
+                            <div class="card-body d-flex flex-column">
+                                <span class="badge bg-primary bg-opacity-10 text-primary align-self-start mb-2">Học phần ${index + 1}</span>
+                                <h5 class="card-title fw-bold">${chap.title}</h5>
+                                <p class="card-text text-muted flex-grow-1">${chap.summary}</p>
+                                <div class="d-flex gap-2 mt-3">
+                                    <button class="btn btn-primary btn-sm px-3" onclick="openChapter(${index})">Xem Lý Thuyết & Bài Tập</button>
+                                    <button class="btn btn-outline-secondary btn-sm px-3" onclick="switchMainTab('practice')">Thực Hành</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Sidebar button
+                sidebar.innerHTML += `
+                    <button class="btn btn-light chapter-btn" id="chap-btn-${index}" onclick="openChapter(${index})">
+                        ${chap.title}
+                    </button>
+                `;
+            });
+        }
+
+        function openChapter(index) {
+            switchMainTab("theory");
+            const chap = chaptersData[index];
+
+            document.querySelectorAll(".chapter-btn").forEach(btn => btn.classList.remove("active"));
+            document.getElementById("chap-btn-" + index).classList.add("active");
+
+            document.getElementById("theoryTitle").innerText = chap.title;
+            document.getElementById("theoryContent").innerHTML = chap.content;
+
+            const acc = document.getElementById("theoryExercisesAccordion");
+            acc.innerHTML = "";
+
+            chap.exercises.forEach((ex, i) => {
+                acc.innerHTML += `
+                    <div class="accordion-item border mb-2 rounded-3 overflow-hidden">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#sol-${index}-${i}">
+                                <span class="badge ${ex.badge} me-2">${ex.level}</span>
+                                ${ex.question}
+                            </button>
+                        </h2>
+                        <div id="sol-${index}-${i}" class="accordion-collapse collapse" data-bs-parent="#theoryExercisesAccordion">
+                            <div class="accordion-body bg-light">
+                                <strong class="text-success d-block mb-2"><i class="fa-solid fa-code me-1"></i> Lời giải tham khảo (Java):</strong>
+                                <pre class="code-block mb-0">${ex.solution}</pre>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // ==================== 4. LOGIC GIÁO VIÊN (TẠO BÀI & 5 TEST CASE) ====================
+        function switchRole(role) {
+            if (role === "teacher") {
+                document.getElementById("teacher-panel").classList.remove("d-none");
+                document.getElementById("student-panel").classList.add("d-none");
+                renderTeacherExerciseList();
+            } else {
+                document.getElementById("teacher-panel").classList.add("d-none");
+                document.getElementById("student-panel").classList.remove("d-none");
+                renderStudentExerciseSelector();
+            }
+        }
+
+        function renderTeacherTestInputs() {
+            const container = document.getElementById("testCasesInputs");
+            container.innerHTML = "";
+            for (let i = 1; i <= 5; i++) {
+                container.innerHTML += `
+                    <div class="row g-2 mb-2 align-items-center">
+                        <div class="col-md-2 fw-bold text-primary">Test #${i}:</div>
+                        <div class="col-md-5">
+                            <input type="text" class="form-control form-control-sm" id="testIn_${i}" placeholder="Đầu vào (Input) ${i}" required>
+                        </div>
+                        <div class="col-md-5">
+                            <input type="text" class="form-control form-control-sm" id="testOut_${i}" placeholder="Đầu ra chuẩn (Output) ${i}" required>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function saveNewExercise(e) {
+            e.preventDefault();
+            const title = document.getElementById("exTitle").value.trim();
+            const difficulty = document.getElementById("exDifficulty").value;
+            const description = document.getElementById("exDesc").value.trim();
+            const forTest = document.getElementById("assignTest").checked;
+            const forExam = document.getElementById("assignExam").checked;
+
+            if (!forTest && !forExam) {
+                alert("Vui lòng chọn ít nhất một hình thức giao đề (Kiểm tra hoặc Thi)!");
+                return;
+            }
+
+            const tests = [];
+            for (let i = 1; i <= 5; i++) {
+                tests.push({
+                    input: document.getElementById(`testIn_${i}`).value.trim(),
+                    output: document.getElementById(`testOut_${i}`).value.trim()
+                });
+            }
+
+            const list = getExercisesFromStorage();
+            const newEx = {
+                id: "EX" + Date.now(),
+                title,
+                difficulty,
+                description,
+                forTest,
+                forExam,
+                tests
+            };
+
+            list.push(newEx);
+            saveExercisesToStorage(list);
+
+            alert("Đã lưu bài tập mới cùng 5 bộ test vào LocalStorage thành công!");
+            document.getElementById("createExerciseForm").reset();
+            renderTeacherExerciseList();
+        }
+
+        function deleteExercise(id) {
+            if (confirm("Xóa bài tập này khỏi hệ thống?")) {
+                let list = getExercisesFromStorage();
+                list = list.filter(item => item.id !== id);
+                saveExercisesToStorage(list);
+                renderTeacherExerciseList();
+            }
+        }
+
+        function renderTeacherExerciseList() {
+            const list = getExercisesFromStorage();
+            const container = document.getElementById("teacherExerciseList");
+            container.innerHTML = "";
+
+            list.forEach(ex => {
+                let diffColor = ex.difficulty === "Dễ" ? "success" : (ex.difficulty === "Trung bình" ? "warning text-dark" : "danger");
+                container.innerHTML += `
+                    <div class="list-group-item d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="fw-bold">${ex.title} <span class="badge bg-${diffColor}">${ex.difficulty}</span></div>
+                            <small class="text-muted d-block">${ex.description}</small>
+                            <div class="mt-1">
+                                ${ex.forTest ? '<span class="badge bg-info text-dark me-1">Kiểm tra</span>' : ''}
+                                ${ex.forExam ? '<span class="badge bg-primary">Thi cuối kỳ</span>' : ''}
+                                <span class="badge bg-secondary">5 Test cases</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteExercise('${ex.id}')"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+            });
+        }
+
+        // ==================== 5. LOGIC SINH VIÊN (KIỂM TRA / THI & CHẤM ĐIỂM) ====================
+        let currentSelectedExercises = [];
+
+        function renderStudentExerciseSelector() {
+            const mode = document.getElementById("examMode").value;
+            const list = getExercisesFromStorage();
+            const container = document.getElementById("studentExerciseOptions");
+            const promptText = document.getElementById("selectPromptText");
+
+            const filtered = list.filter(ex => mode === "kiemtra" ? ex.forTest : ex.forExam);
+
+            if (mode === "kiemtra") {
+                promptText.innerText = "Chọn đúng 1 bài tập từ danh sách dưới đây để làm bài Kiểm tra:";
+            } else {
+                promptText.innerText = "Chọn từ 2 đến 3 bài tập từ danh sách dưới đây để làm bài Thi:";
+            }
+
+            container.innerHTML = "";
+            filtered.forEach(ex => {
+                let diffColor = ex.difficulty === "Dễ" ? "success" : (ex.difficulty === "Trung bình" ? "warning text-dark" : "danger");
+                container.innerHTML += `
+                    <div class="col-md-6">
+                        <label class="card border p-3 h-100 cursor-pointer shadow-sm">
+                            <div class="form-check">
+                                <input class="form-check-input student-ex-checkbox" type="checkbox" value="${ex.id}">
+                                <span class="fw-bold">${ex.title}</span>
+                                <span class="badge bg-${diffColor} ms-1">${ex.difficulty}</span>
+                                <p class="text-muted small mb-0 mt-1">${ex.description}</p>
+                            </div>
+                        </label>
+                    </div>
+                `;
+            });
+        }
+
+        function startDoingExam() {
+            const svName = document.getElementById("svName").value.trim();
+            const svId = document.getElementById("svId").value.trim();
+            const mode = document.getElementById("examMode").value;
+
+            if (!svName || !svId) {
+                alert("Vui lòng nhập đầy đủ Họ tên và Mã số sinh viên!");
+                return;
+            }
+
+            const checkedIds = Array.from(document.querySelectorAll(".student-ex-checkbox:checked")).map(cb => cb.value);
+
+            if (mode === "kiemtra" && checkedIds.length !== 1) {
+                alert("Ở phần Kiểm tra, sinh viên chỉ được chọn đúng 1 bài tập!");
+                return;
+            }
+            if (mode === "thi" && (checkedIds.length < 2 || checkedIds.length > 3)) {
+                alert("Ở phần Thi, sinh viên phải chọn từ 2 đến 3 bài tập!");
+                return;
+            }
+
+            const allExercises = getExercisesFromStorage();
+            currentSelectedExercises = allExercises.filter(ex => checkedIds.includes(ex.id));
+
+            // Hiển thị giao diện làm bài
+            document.getElementById("studentSetupCard").classList.add("d-none");
+            document.getElementById("gradingResultBox").classList.add("d-none");
+            document.getElementById("examWorkspace").classList.remove("d-none");
+
+            document.getElementById("displaySvName").innerText = svName;
+            document.getElementById("displaySvId").innerText = svId;
+            document.getElementById("displayMode").innerText = mode === "kiemtra" ? "Kiểm Tra (1 bài)" : `Thi Cuối Kỳ (${currentSelectedExercises.length} bài)`;
+
+            const qContainer = document.getElementById("examQuestionsContainer");
+            qContainer.innerHTML = "";
+
+            currentSelectedExercises.forEach((ex, idx) => {
+                let testInputsHTML = "";
+                ex.tests.forEach((t, tIdx) => {
+                    testInputsHTML += `
+                        <div class="row g-2 align-items-center mb-2">
+                            <div class="col-md-5">
+                                <span class="badge bg-dark me-1">Test ${tIdx + 1}</span>
+                                <span class="small fw-semibold">Input: <code>${t.input}</code></span>
+                            </div>
+                            <div class="col-md-7">
+                                <input type="text" class="form-control form-control-sm" id="ans_${ex.id}_${tIdx}" placeholder="Nhập kết quả Output của bạn cho Test ${tIdx + 1}...">
+                            </div>
+                        </div>
+                    `;
+                });
+
+                qContainer.innerHTML += `
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <h5 class="fw-bold text-primary">Câu ${idx + 1}: ${ex.title}</h5>
+                        <p class="bg-light p-3 rounded border">${ex.description}</p>
+                        
+                        <div class="row g-3">
+                            <div class="col-lg-6">
+                                <label class="form-label fw-semibold"><i class="fa-brands fa-java text-danger me-1"></i>Code bài làm Java của bạn:</label>
+                                <textarea class="form-control font-monospace bg-dark text-light" rows="8" placeholder="public class Main {\n    public static void main(String[] args) {\n        // Viết code của bạn tại đây...\n    }\n}"></textarea>
+                            </div>
+                            <div class="col-lg-6">
+                                <label class="form-label fw-semibold"><i class="fa-solid fa-terminal text-success me-1"></i>Kết quả chạy 5 bộ Test (2 điểm/test):</label>
+                                <div class="bg-light p-3 rounded border">
+                                    ${testInputsHTML}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function cancelExam() {
+            document.getElementById("examWorkspace").classList.add("d-none");
+            document.getElementById("gradingResultBox").classList.add("d-none");
+            document.getElementById("studentSetupCard").classList.remove("d-none");
+        }
+
+        function submitAndGradeExam() {
+            let totalScoreAll = 0;
+            let maxPossibleScore = currentSelectedExercises.length * 10;
+            let detailHTML = "";
+
+            currentSelectedExercises.forEach((ex, idx) => {
+                let exScore = 0;
+                let testRows = "";
+
+                ex.tests.forEach((t, tIdx) => {
+                    const userAns = document.getElementById(`ans_${ex.id}_${tIdx}`).value.trim();
+                    const isCorrect = userAns === t.output.trim();
+                    if (isCorrect) exScore += 2;
+
+                    testRows += `
+                        <tr>
+                            <td>Test #${tIdx + 1}</td>
+                            <td><code>${t.input}</code></td>
+                            <td><code>${t.output}</code></td>
+                            <td><code>${userAns || "(Trống)"}</code></td>
+                            <td>${isCorrect ? '<span class="badge bg-success">+2 điểm (Đúng)</span>' : '<span class="badge bg-danger">0 điểm (Sai)</span>'}</td>
+                        </tr>
+                    `;
+                });
+
+                totalScoreAll += exScore;
+
+                detailHTML += `
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-dark">Kết quả Câu ${idx + 1}: ${ex.title} — <span class="text-primary">${exScore}/10 điểm</span></h6>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-sm align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Bộ Test</th>
+                                        <th>Đầu vào (Input)</th>
+                                        <th>Đáp án chuẩn</th>
+                                        <th>Bài làm của SV</th>
+                                        <th>Chấm điểm</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${testRows}</tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const avgScore10 = ((totalScoreAll / maxPossibleScore) * 10).toFixed(2);
+            const resultBox = document.getElementById("gradingResultBox");
+            resultBox.classList.remove("d-none");
+
+            resultBox.innerHTML = `
+                <div class="card border-success border-2 shadow rounded-4 p-4">
+                    <div class="text-center border-bottom pb-3 mb-4">
+                        <span class="badge bg-success px-3 py-2 mb-2">ĐÃ CHẤM ĐIỂM TỰ ĐỘNG</span>
+                        <h3 class="fw-bold text-success">TỔNG ĐIỂM: ${totalScoreAll} / ${maxPossibleScore} điểm (Hệ 10: ${avgScore10}đ)</h3>
+                        <p class="text-muted mb-0">Sinh viên: <strong>${document.getElementById("svName").value}</strong> - MSSV: <strong>${document.getElementById("svId").value}</strong></p>
+                    </div>
+                    ${detailHTML}
+                    <div class="text-center">
+                        <button class="btn btn-primary px-4" onclick="cancelExam()">Quay lại màn hình chọn đề</button>
+                    </div>
+                </div>
+            `;
+
+            resultBox.scrollIntoView({ behavior: "smooth" });
+        }
+
+        // ==================== KHỞI TẠO BAN ĐẦU ====================
+        window.onload = function() {
+            initChaptersUI();
+            renderTeacherTestInputs();
+            getExercisesFromStorage();
+        };
+    </script>
+</body>
+</html>

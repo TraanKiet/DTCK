@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ Cá Nhân - Bài Tập 27</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            color: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .profile-card {
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        .avatar-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border: 4px solid #38bdf8;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+        .nav-custom .nav-link {
+            color: #cbd5e1;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        .nav-custom .nav-link:hover, .nav-custom .nav-link.active {
+            background: #0284c7;
+            color: #fff;
+        }
+        .btn-bt {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-bt:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(2, 132, 199, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark bg-opacity-75 border-bottom border-secondary sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-info" href="trangchu27.html">
+                <i class="fa-solid fa-code me-2"></i>PORTFOLIO LẬP TRÌNH WEB
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav nav-custom gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="trangchu27.html"><i class="fa-solid fa-house me-1"></i> Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#bt25" onclick="alert('')"><i class="fa-solid fa-file-code me-1"></i> Bài tập 25</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#bt26" onclick="alert('')"><i class="fa-solid fa-file-code me-1"></i> Bài tập 26</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link bg-info text-dark fw-bold" href="index.html"><i class="fa-brands fa-java me-1"></i> Bài tập 27 (Đề thi)</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="profile-card p-5 text-center">
+                    <!-- Thay ảnh avatar.jpg bằng ảnh của bạn -->
+                    <img src="avatar.png" onerror="this.src='https://ui-avatars.com/api/?name=Tran+Tuan+Kiet&background=0284c7&color=fff&size=200'" alt="Ảnh đại diện" class="rounded-circle avatar-img mb-4">
+                    
+                    <span class="badge bg-info text-dark px-3 py-2 rounded-pill mb-2 fw-semibold">SINH VIÊN CÔNG NGHỆ PHẦN MỀM</span>
+                    <h2 class="fw-bold mb-1">Trần Tuấn Kiệt</h2>
+                    <p class="text-info fs-5 mb-4">MSSV: <strong>241A010243</strong></p>
+                    
+                    <p class="text-light text-opacity-75 mb-5 px-md-4">
+                        Chào mừng thầy/cô và các bạn đến với trang tổng hợp kết quả thực hành môn Lập trình Web. 
+                        Dưới đây là danh sách các bài tập và đồ án thi cuối kỳ được triển khai trên nền tảng GITHUB.
+                    </p>
+                    <div class="row g-3 justify-content-center">
+                        <div class="col-md-4">
+                            <a href="#bt25" onclick="alert('Hãy thay href bằng link bài 25 của bạn!')" class="btn btn-outline-light w-100 py-3 rounded-3 btn-bt">
+                                <i class="fa-solid fa-folder-open d-block fs-4 mb-1 text-warning"></i>
+                                <strong>Kết quả Bài tập 25</strong>
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="#bt26" onclick="alert('Hãy thay href bằng link bài 26 của bạn!')" class="btn btn-outline-light w-100 py-3 rounded-3 btn-bt">
+                                <i class="fa-solid fa-folder-open d-block fs-4 mb-1 text-warning"></i>
+                                <strong>Kết quả Bài tập 26</strong>
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="index.html" class="btn btn-info text-dark w-100 py-3 rounded-3 btn-bt">
+                                <i class="fa-brands fa-java d-block fs-4 mb-1"></i>
+                                <strong>Bài tập 27 (Thi CK)</strong>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
